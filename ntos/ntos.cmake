@@ -326,6 +326,7 @@ list(APPEND SOURCE
     ${REACTOS_SOURCE_DIR}/ntos/po/sleep.c
     ${REACTOS_SOURCE_DIR}/ntos/po/standby.c
     ${REACTOS_SOURCE_DIR}/ntos/po/thermal.c
+    ${REACTOS_SOURCE_DIR}/ntos/po/thermzone.c
     ${REACTOS_SOURCE_DIR}/ntos/po/ttm.c
     ${REACTOS_SOURCE_DIR}/ntos/po/podevice.c
     ${REACTOS_SOURCE_DIR}/ntos/po/poshutdown.c

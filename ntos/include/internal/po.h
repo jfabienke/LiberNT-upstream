@@ -234,6 +234,10 @@ PopInitializePowerSource(VOID);
 
 VOID
 NTAPI
+PopInitializeThermalZones(VOID);
+
+VOID
+NTAPI
 PopInitializeEffectivePowerMode(VOID);
 
 NTSTATUS

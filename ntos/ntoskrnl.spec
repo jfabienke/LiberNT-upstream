@@ -2799,7 +2799,7 @@
 @ stdcall PoQueryPowerLimitValue(ptr long ptr)
 @ stdcall PoReenableSleepStates(ptr)
 @ stub -arch=win64 PoRegisterCoalescingCallback
-@ stub -arch=win64 PoRegisterForEffectivePowerModeNotifications
+@ stdcall -arch=win64 PoRegisterForEffectivePowerModeNotifications(long ptr ptr ptr ptr)
 @ stub -arch=win64 PoSetDeviceBusyEx
 @ stub -arch=win64 PoSetFixedWakeSource
 @ stub -arch=win64 PoSetPowerButtonHoldState
@@ -2809,7 +2809,7 @@
 @ stdcall PoSetUserPresent(long)
 @ stub -arch=win64 PoStartDeviceBusy
 @ stub -arch=win64 PoUnregisterCoalescingCallback
-@ stub -arch=win64 PoUnregisterFromEffectivePowerModeNotifications
+@ stdcall -arch=win64 PoUnregisterFromEffectivePowerModeNotifications(ptr)
 @ stub -arch=win64 PoUserShutdownCancelled
 @ stub -arch=win64 PoUserShutdownInitiated
 @ stdcall PsAcquireProcessExitSynchronization(ptr)

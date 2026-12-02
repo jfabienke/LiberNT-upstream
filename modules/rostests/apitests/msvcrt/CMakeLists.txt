@@ -103,6 +103,7 @@ list(APPEND SOURCE
     ieee.c
     onexit_export.c
     popen.c
+    ProcessHeap.c
     splitpath.c
     testlist.c)
 

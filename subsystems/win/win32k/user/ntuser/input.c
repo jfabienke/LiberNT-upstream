@@ -288,6 +288,10 @@ InputDevicesStart(VOID)
         State->MouseNotification = NULL;
         InputQueueArrival(State, &LegacyMouse, FALSE);
     }
+#ifdef _M_ALPHA
+    InputQueueArrival(State, &LegacyKeyboard, TRUE);
+    InputQueueArrival(State, &LegacyMouse, FALSE);
+#endif
 }
 
 static

@@ -1045,6 +1045,9 @@ BOOL UserExtTextOutW(HDC hdc,
                      LPCWSTR lpString,
                      UINT count)
 {
+#ifdef _M_ALPHA
+    return GreExtTextOutW(hdc, x, y, flags, lprc, lpString, count, NULL, 0);
+#else
     PVOID ResultPointer;
     ULONG ResultLength;
     ULONG ArgumentLength;
@@ -1122,7 +1125,7 @@ BOOL UserExtTextOutW(HDC hdc,
         _SEH2_END;
     }
 
-    if (!NT_SUCCESS(Status))
+    if (!NT_SUCCESS(Status) || !bResult)
     {
         goto fallback;
     }
@@ -1131,6 +1134,7 @@ BOOL UserExtTextOutW(HDC hdc,
 
 fallback:
     return GreExtTextOutW(hdc, x, y, flags, lprc, lpString, count, NULL, 0);
+#endif
 }
 #endif
 

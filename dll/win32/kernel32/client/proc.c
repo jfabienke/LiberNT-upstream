@@ -5635,6 +5635,9 @@ StartScan:
         case IMAGE_FILE_MACHINE_RISCV64:
             CreateProcessMsg->ProcessorArchitecture = PROCESSOR_ARCHITECTURE_RISCV64;
             break;
+        case IMAGE_FILE_MACHINE_ALPHA64:
+            CreateProcessMsg->ProcessorArchitecture = PROCESSOR_ARCHITECTURE_ALPHA64;
+            break;
 
         /* Anything else results in image unknown -- but no failure */
         default:

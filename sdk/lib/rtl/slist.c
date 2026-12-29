@@ -46,7 +46,7 @@ RtlInitializeSListHead(
     SListHead->Region = 0;
 #endif /* _IA64_ */
 
-#if defined(_M_ARM64)
+#if defined(_M_ARM64) || defined(_M_ALPHA64)
     /* ARM64 always uses 16-byte SLIST headers. */
     if (RtlpUse16ByteSLists == (BOOLEAN)-1)
     {
@@ -73,7 +73,7 @@ RtlFirstEntrySList(
     _In_ const SLIST_HEADER *SListHead)
 {
 #if defined(_WIN64)
-#if defined(_M_ARM64)
+#if defined(_M_ARM64) || defined(_M_ALPHA64)
     /* ARM64 has no legacy 8-byte SLIST-header form. */
     return RTL_SLIST_DECODE_NEXT16((*SListHead));
 #else
@@ -254,7 +254,7 @@ RtlInterlockedPushListSListEx(
 
 _WARN("C based S-List functions can bugcheck, if not handled properly in kernel")
 
-#if defined(_M_ARM64)
+#if defined(_M_ARM64) || defined(_M_ALPHA64)
 
 PSLIST_ENTRY
 NTAPI
@@ -532,7 +532,7 @@ RtlInterlockedFlushSList(
 #pragma comment(linker, "/alternatename:ExpInterlockedPopEntrySList=RtlInterlockedPopEntrySList")
 #pragma comment(linker, "/alternatename:ExpInterlockedPushEntrySList=RtlInterlockedPushEntrySList")
 #pragma comment(linker, "/alternatename:ExpInterlockedFlushSList=RtlInterlockedFlushSList")
-#elif !defined(_M_ARM64)
+#elif !defined(_M_ARM64) && !defined(_M_ALPHA64)
 /*
  * ARM64: Don't use #pragma redefine_extname - it behaves differently between
  * GCC (renames symbol entirely) and clang (doesn't work on COFF targets).

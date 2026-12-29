@@ -25,6 +25,7 @@ Author:
 #include <umtypes.h>
 #include <ntnls.h>
 #include <rtltypes.h>
+#include <rtlimage.h>
 #include <pstypes.h>
 #include <extypes.h>
 #include "in6addr.h"
@@ -4461,11 +4462,6 @@ RtlImageRvaToVa(
     _Inout_opt_ PIMAGE_SECTION_HEADER *SectionHeader
 );
 
-NTSYSAPI
-PIMAGE_NT_HEADERS
-NTAPI
-RtlImageNtHeader(
-    _In_ PVOID BaseAddress);
 
 NTSYSAPI
 NTSTATUS

@@ -619,6 +619,68 @@ elseif(ARCH STREQUAL "riscv64")
         ${REACTOS_SOURCE_DIR}/ntos/ps/riscv64/psctx.c
         ${REACTOS_SOURCE_DIR}/ntos/rtl/riscv64/rtlexcpt.c
         ${REACTOS_SOURCE_DIR}/ntos/rtl/riscv64/slist.c)
+elseif(ARCH STREQUAL "alpha")
+    list(APPEND ASM_SOURCE
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/arithmetic-trap.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/raise-status.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/raise-exception.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/processor.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/control-state.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/capture.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/thread-start.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/switch.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/trap.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/syscall.S
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/float.S)
+    list(APPEND SOURCE
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/arithmetic.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/seh.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/seh-catalog.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/seh-trap.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/pseh.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/memory.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/processor.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/interrupt-control.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/irql.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/spinlock.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/runtime.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/startup.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/context.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/except.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/trap.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/syscall.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/objects.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/thrdini.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/handoff.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/scheduler.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/switch.c
+        ${REACTOS_SOURCE_DIR}/ntos/ke/alpha/kiinit.c
+        ${REACTOS_SOURCE_DIR}/ntos/kd64/alpha/kdsup.c
+        ${REACTOS_SOURCE_DIR}/ntos/config/alpha/cmhardwr.c
+        ${REACTOS_SOURCE_DIR}/ntos/ps/alpha/psctx.c)
+    list(APPEND PCH_SKIP_SOURCE
+        ke/alpha/arithmetic.c
+        ke/alpha/seh.c
+        ke/alpha/seh-catalog.c
+        ke/alpha/seh-trap.c
+        ke/alpha/pseh.c
+        ke/alpha/memory.c
+        ke/alpha/processor.c
+        ke/alpha/interrupt-control.c
+        ke/alpha/irql.c
+        ke/alpha/spinlock.c
+        ke/alpha/runtime.c
+        ke/alpha/startup.c
+        ke/alpha/context.c
+        ke/alpha/except.c
+        ke/alpha/trap.c
+        ke/alpha/syscall.c
+        ke/alpha/objects.c
+        ke/alpha/thrdini.c
+        ke/alpha/handoff.c
+        ke/alpha/scheduler.c
+        ke/alpha/switch.c
+        ps/alpha/psctx.c)
 elseif(ARCH STREQUAL "arm")
     list(APPEND ASM_SOURCE
         ${REACTOS_SOURCE_DIR}/ntos/ke/arm/trap.S)
@@ -705,7 +767,7 @@ if(ARCH STREQUAL "amd64" OR ARCH STREQUAL "arm64" OR ARCH STREQUAL "arm")
 endif()
 
 if(NOT _WINKD_)
-if(KDBG)
+if(KDBG AND NOT ARCH STREQUAL "alpha")
     add_definitions(-DKDBG)
 endif()
 
@@ -723,6 +785,8 @@ endif()
         endif()
     elseif(ARCH STREQUAL "ppc")
         list(APPEND SOURCE ${REACTOS_SOURCE_DIR}/ntos/kd/ppc/kdserial.c)
+    elseif(ARCH STREQUAL "alpha")
+        list(APPEND SOURCE ${REACTOS_SOURCE_DIR}/ntos/kd/i386/kdserial.c)
     elseif(ARCH STREQUAL "arm")
         list(APPEND SOURCE ${REACTOS_SOURCE_DIR}/ntos/kd/arm/kdserial.c)
         if(KDBG)
@@ -737,7 +801,7 @@ endif()
         endif()
     endif()
 
-    if(KDBG)
+    if(KDBG AND NOT ARCH STREQUAL "alpha")
         list(APPEND SOURCE
             ${REACTOS_SOURCE_DIR}/ntos/mm/pool/debug/poolkdbg.c
     ${REACTOS_SOURCE_DIR}/ntos/kdbg/kdbanalyze.c

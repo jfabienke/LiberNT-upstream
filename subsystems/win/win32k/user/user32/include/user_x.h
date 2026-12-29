@@ -19,6 +19,8 @@ DesktopPtrToUser(PVOID Ptr)
 
     ASSERT(Ptr != NULL);
     if (pdi != NULL &&
+        (ULONG_PTR)pdi >= 0x10000ULL &&
+        (ULONG_PTR)pdi < 0x00007fffffffffffULL &&
         (ULONG_PTR)Ptr >= (ULONG_PTR)pdi->pvDesktopBase &&
         (ULONG_PTR)Ptr < (ULONG_PTR)pdi->pvDesktopLimit)
     {

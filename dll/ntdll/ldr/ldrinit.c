@@ -1997,7 +1997,9 @@ LdrpHandleTlsData(IN PLDR_DATA_TABLE_ENTRY LdrEntry)
                                                 TRUE,
                                                 IMAGE_DIRECTORY_ENTRY_TLS,
                                                 &Size);
-    if (!TlsDirectory)
+    if (!TlsDirectory ||
+        (ULONG_PTR)TlsDirectory < (ULONG_PTR)LdrEntry->DllBase ||
+        (ULONG_PTR)TlsDirectory + sizeof(*TlsDirectory) > (ULONG_PTR)LdrEntry->DllBase + LdrEntry->SizeOfImage)
         return STATUS_SUCCESS;
 
     /* Guard against registration racing ahead of LdrpInitializeTls() */

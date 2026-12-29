@@ -100,6 +100,10 @@ elseif(ARCH STREQUAL "ppc")
     list(APPEND SOURCE
         dispatch/dispatch.c
         rtl/ppc/rtlexcpt.c)
+elseif(ARCH STREQUAL "alpha")
+    list(APPEND SOURCE
+        dispatch/dispatch.c
+        rtl/alpha/rtlsup.c)
 endif()
 
 if(ARCH STREQUAL "amd64")

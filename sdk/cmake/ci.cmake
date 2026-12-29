@@ -38,20 +38,35 @@ add_custom_command(
         -P ${REACTOS_SOURCE_DIR}/sdk/cmake/optional_files.cmake
     VERBATIM)
 set_source_files_properties("${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional.always" PROPERTIES SYMBOLIC TRUE)
-add_custom_command(
-    OUTPUT "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h"
-    COMMAND "${CI_PYTHON_EXECUTABLE}" "${REACTOS_SOURCE_DIR}/sdk/lib/ci/catalog.py"
-        "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-$<CONFIG>.txt"
-        "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h"
-        "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional-$<CONFIG>.txt"
-    DEPENDS ${_ci_files} "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-$<CONFIG>.txt" "${REACTOS_SOURCE_DIR}/sdk/lib/ci/catalog.py"
-        "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional.stamp"
-    COMMENT "Cataloging system images for code integrity"
-    VERBATIM)
-add_custom_target(ci_catalog DEPENDS "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h" "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional.always")
+    if(NOT ARCH STREQUAL "alpha")
+        add_custom_command(
+            OUTPUT "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h"
+            COMMAND "${CI_PYTHON_EXECUTABLE}" "${REACTOS_SOURCE_DIR}/sdk/lib/ci/catalog.py"
+                "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-$<CONFIG>.txt"
+                "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h"
+                "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional-$<CONFIG>.txt"
+            DEPENDS ${_ci_files} "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-$<CONFIG>.txt" "${REACTOS_SOURCE_DIR}/sdk/lib/ci/catalog.py"
+                "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional.stamp"
+            COMMENT "Cataloging system images for code integrity"
+            VERBATIM)
+        add_custom_target(ci_catalog DEPENDS "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h" "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog-optional.always")
+    else()
+        file(WRITE "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h"
+            "static const struct { ULONGLONG Size; UCHAR Hash[32]; } MiSystemImageCatalog[] = {\n"
+            "    {0ULL, {0}}\n"
+            "};\n")
+    endif()
 foreach(_ci_kernel ntoskrnl nvs_neutral)
     if(TARGET ${_ci_kernel})
-        add_dependencies(${_ci_kernel} ci_catalog)
+        if(NOT ARCH STREQUAL "alpha")
+            if(CMAKE_GENERATOR STREQUAL "Ninja" AND NOT CMAKE_VERSION VERSION_LESS 3.18)
+                set_property(SOURCE "${REACTOS_SOURCE_DIR}/ntos/mm/nt/ntci.c"
+                    TARGET_DIRECTORY ${_ci_kernel} APPEND PROPERTY OBJECT_DEPENDS
+                    "${REACTOS_BINARY_DIR}/sdk/lib/ci/catalog.h")
+            else()
+                add_dependencies(${_ci_kernel} ci_catalog)
+            endif()
+        endif()
         target_include_directories(${_ci_kernel} PRIVATE "${REACTOS_BINARY_DIR}/sdk/lib/ci")
     endif()
 endforeach()

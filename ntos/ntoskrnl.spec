@@ -705,8 +705,8 @@
 ;@ cdecl -arch=x86_64,arm64 KeQueryPrcbAddress
 @ stdcall KeQueryPriorityThread(ptr)
 @ stdcall KeQueryRuntimeThread(ptr ptr)
-@ stdcall -arch=x86_64,riscv64 KeQueryPerformanceCounter(ptr) hal.KeQueryPerformanceCounter
-@ stdcall -arch=win32,riscv64 KeQuerySystemTime(ptr)
+@ stdcall -arch=x86_64,riscv64,alpha KeQueryPerformanceCounter(ptr) hal.KeQueryPerformanceCounter
+@ stdcall -arch=win32,riscv64,alpha KeQuerySystemTime(ptr)
 @ stdcall -version=0x602+ KeQuerySystemTimePrecise(ptr)
 @ stdcall -arch=win32,riscv64 KeQueryTickCount(ptr)
 @ stdcall KeQueryTimeIncrement()
@@ -3700,3 +3700,13 @@
 @ stdcall -arch=arm,arm64 HalWheaHandleSei(ptr)
 @ stdcall -arch=arm,arm64 HalWheaUpdateCmciPolicy(ptr)
 @ stdcall LntReadFileAt(ptr ptr ptr ptr long ptr)
+
+@ cdecl -arch=alpha _OtsDivide32(long long)
+@ cdecl -arch=alpha _OtsDivide32Unsigned(long long)
+@ cdecl -arch=alpha _OtsDivide64(int64 int64)
+@ cdecl -arch=alpha _OtsDivide64Unsigned(int64 int64)
+@ cdecl -arch=alpha _OtsRemainder32(long long)
+@ cdecl -arch=alpha _OtsRemainder32Unsigned(long long)
+@ cdecl -arch=alpha _OtsRemainder64(int64 int64)
+@ cdecl -arch=alpha _OtsRemainder64Unsigned(int64 int64)
+@ stdcall -arch=alpha _OtsMove(ptr ptr long) RtlMoveMemory

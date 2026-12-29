@@ -91,3 +91,25 @@ IntInt10CallBios(
     UNREFERENCED_PARAMETER(BiosArguments);
     return ERROR_INVALID_FUNCTION;
 }
+
+#if defined(_M_ALPHA64) || defined(_M_ALPHA)
+VP_STATUS
+NTAPI
+VideoPortInt10(
+   IN PVOID HwDeviceExtension,
+   IN PVIDEO_X86_BIOS_ARGUMENTS BiosArguments)
+{
+    UNREFERENCED_PARAMETER(HwDeviceExtension);
+    UNREFERENCED_PARAMETER(BiosArguments);
+    return ERROR_INVALID_FUNCTION;
+}
+
+VOID
+_OtsMove(
+   OUT PVOID Dst,
+   IN const VOID *Src,
+   IN SIZE_T Length)
+{
+    RtlMoveMemory(Dst, Src, Length);
+}
+#endif

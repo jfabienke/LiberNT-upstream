@@ -14,7 +14,7 @@
 #define NDEBUG
 #include <debug.h>
 
-RTL_CRITICAL_SECTION RtlpProcessHeapsListLock;
+RTL_CRITICAL_SECTION RtlpProcessHeapsListLock = { NULL, -1, 0, NULL, NULL, 0 };
 
 
 /* Usermode only! */

@@ -1033,6 +1033,24 @@ BaseInitializeContext(IN PCONTEXT Context,
     }
 
     Context->ContextFlags = CONTEXT_FULL;
+#elif defined(_M_ALPHA64)
+    RtlZeroMemory(Context, sizeof(*Context));
+    Context->IntA0 = (ULONG64)(ULONG_PTR)StartAddress;
+    Context->IntA1 = (ULONG64)(ULONG_PTR)Parameter;
+    Context->IntSp = ((ULONG64)(ULONG_PTR)StackAddress) & ~15ULL;
+    if (ContextType == 2)
+    {
+        Context->Fir = (ULONG64)(ULONG_PTR)BaseFiberStartup;
+        Context->IntRa = (ULONG64)(ULONG_PTR)ExitThread;
+    }
+    else
+    {
+        Context->Fir = (ULONG64)(ULONG_PTR)RtlUserThreadStart;
+        Context->IntRa = 0;
+    }
+    Context->IntT12 = Context->Fir;
+    Context->Psr = 8;
+    Context->ContextFlags = CONTEXT_FULL;
 #else
 #warning Unknown architecture
     UNIMPLEMENTED;

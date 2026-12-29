@@ -239,6 +239,7 @@ HGDIOBJ WINAPI GdiFixUpHandle(HGDIOBJ hGdiObj);
 BOOL WINAPI SetWorldTransformForMetafile(HDC hdc, const XFORM *pxform);
 #define SetWorldTransform SetWorldTransformForMetafile
 #endif
+#ifndef DbgRaiseAssertionFailure
 #ifdef _M_ARM
 #define DbgRaiseAssertionFailure() __emit(0xdefc)
 #elif REACTOS_TARGET_ARM64_CODEGEN
@@ -247,6 +248,7 @@ BOOL WINAPI SetWorldTransformForMetafile(HDC hdc, const XFORM *pxform);
 #define DbgRaiseAssertionFailure() __int2c()
 #else
 #define DbgRaiseAssertionFailure() __debugbreak()
+#endif
 #endif
 
 #undef ASSERT

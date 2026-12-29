@@ -492,6 +492,29 @@ LdrProcessRelocationBlockLongLong(
             }
             break;
 
+#ifndef IMAGE_REL_BASED_HIGH3ADJ
+#define IMAGE_REL_BASED_HIGH3ADJ 11
+#endif
+
+        case IMAGE_REL_BASED_HIGH3ADJ:
+        {
+            LONGLONG Temp;
+            if (i + 2 >= Count)
+                return (PIMAGE_BASE_RELOCATION)NULL;
+            TypeOffset++;
+            i++;
+            Temp = (LONGLONG)(SHORT)SWAPW(*TypeOffset);
+            TypeOffset++;
+            i++;
+            Temp += ((LONGLONG)(SHORT)SWAPW(*TypeOffset) << 16);
+            Temp += ((LONGLONG)(SHORT)SWAPW(*ShortPtr) << 32);
+            Temp += Delta;
+            Temp += 0x8000LL;
+            Temp += 0x80000000LL;
+            *ShortPtr = (USHORT)((ULONGLONG)Temp >> 32);
+            break;
+        }
+
         default:
             DPRINT1("Unknown/unsupported fixup type %hu.\n", Type);
             DPRINT1("Address %p, Current %u, Count %u, *TypeOffset %x\n",
